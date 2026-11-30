@@ -409,11 +409,10 @@ a:hover { background: #fdf0c8; color: #000000; }
     margin: 0;
 }
 
-/* Camera and predictions next to each other */
 .tm-demo {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     margin-top: 1rem;
 }
 
@@ -423,6 +422,7 @@ a:hover { background: #fdf0c8; color: #000000; }
 }
 
 .tm-panel {
+    flex: 1 1 280px;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     padding: 1rem;
@@ -458,25 +458,31 @@ button.button:disabled {
     cursor: default;
 }
 
-button.button:focus-visible {
-    outline: 3px solid #b7791f;
-    outline-offset: 2px;
+#status {
+    margin-top: 0.5rem;
 }
 
-#status {
-    font-size: 0.9rem;
-    margin-top: 0.5rem;
+.tm-row {
+    margin-top: 0.75rem;
 }
 
 .tm-name {
     display: flex;
     justify-content: space-between;
-    margin-top: 0.75rem;
 }
 
 .tm-bar {
-    width: 100%;
-    accent-color: #1b4f72;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.tm-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #1b4f72;
 }
 
 .tm-video {
