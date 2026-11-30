@@ -18,7 +18,7 @@ a {
 }
 
 a:focus {
-    outline: 3px solid #e0a82e;
+    outline: 3px solid #b7791f;
 }
 
 nav {
@@ -46,8 +46,8 @@ footer {
 }
 /* In hovering over a link, the background of the text changes to a light yellow color, and the text itself turns black. This highlights the link further so it’s more noticeable and clearly indicates that it can be clicked. It also serves a purpose by enabling users to know where on the page they are clicking. KW */
 a:hover { background: #fdf0c8; color: #000000; }
-   nav a:hover { border-bottom: 3px solid #e0a82e; }
-   nav a[aria-current="page"] { border-bottom: 3px solid #e0a82e; }
+   nav a:hover { border-bottom: 3px solid #b7791f; }
+   nav a[aria-current="page"] { border-bottom: 3px solid #b7791f; }
    img { border-radius: 0.75rem; transition: transform 0.2s ease; }
    img:hover { transform: scale(1.03); }
    iframe { max-width: 100%; }
@@ -407,4 +407,93 @@ a:hover { background: #fdf0c8; color: #000000; }
 
 .profile-meta dd {
     margin: 0;
+}
+
+/* Camera and predictions next to each other */
+.tm-demo {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    margin-top: 1rem;
+}
+
+.tm-panel,
+.tm-placeholder {
+    box-sizing: border-box;
+}
+
+.tm-panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+#webcam canvas {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    border-radius: 8px;
+}
+
+.tm-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    padding: 1rem;
+    text-align: center;
+    border: 1px dashed #6b7280;
+    border-radius: 8px;
+}
+
+button.button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    margin-top: 0.75rem;
+}
+
+button.button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+button.button:focus-visible {
+    outline: 3px solid #b7791f;
+    outline-offset: 2px;
+}
+
+#status {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.tm-name {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+}
+
+.tm-bar {
+    width: 100%;
+    accent-color: #1b4f72;
+}
+
+.tm-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+}
+
+.tm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tm-table th,
+.tm-table td {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid #e5e7eb;
 }
