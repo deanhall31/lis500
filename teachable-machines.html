@@ -6,28 +6,9 @@
     <title>Teachable Machines | Project 3</title>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylepage.css">
-
-    <style>
-        .tm-demo { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-top: 1rem; }
-        @media (min-width: 700px) { .tm-demo { grid-template-columns: 340px 1fr; align-items: start; } }
-        .tm-panel { border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 10px; padding: 1rem; }
-        #webcam canvas { width: 100%; max-width: 320px; border-radius: 8px; display: block; background: #000; }
-        #webcam .tm-placeholder { width: 100%; max-width: 320px; aspect-ratio: 1; border-radius: 8px;
-            display: grid; place-items: center; text-align: center; padding: 0.75rem;
-            border: 1px dashed rgba(0, 0, 0, 0.35); }
-        button.button { font: inherit; cursor: pointer; border: 0; margin-top: 0.75rem; }
-        button.button:disabled { opacity: 0.6; cursor: default; }
-        #status { font-size: 0.9rem; min-height: 1.4em; margin-top: 0.5rem; }
-        .tm-row { margin: 0.65rem 0; }
-        .tm-name { display: flex; justify-content: space-between; font-size: 0.95rem; }
-        .tm-bar { height: 10px; background: rgba(0, 0, 0, 0.12); border-radius: 5px; overflow: hidden; }
-        .tm-bar > span { display: block; height: 100%; width: 0; background: currentColor; }
-        .tm-video { aspect-ratio: 16 / 9; width: 100%; border: 0; border-radius: 10px; }
-        .tm-table { border-collapse: collapse; width: 100%; }
-        .tm-table th, .tm-table td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
-    </style>
 </head>
 
+    
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <nav aria-label="Main navigation">
@@ -46,6 +27,7 @@
 
         <section aria-labelledby="demo-heading">
             <h2 id="demo-heading">Try the classifier</h2>
+                <p>Press Start, then hold up a thumbs up, a peace sign, or a fist pointed toward the camera. Or show an empty frame. The bars show how sure the model is about each answer.</p>
             <div class="tm-demo">
                 <div class="tm-panel">
                     <div id="webcam"><div class="tm-placeholder">The camera stays off until you press Start. Nothing is uploaded.</div></div>
@@ -68,12 +50,12 @@
             <h2 id="data-heading">The data</h2>
             <p>I recorded 100 original webcam images of my hands. No images were downloaded or generated.</p>
             <table class="tm-table">
-                <thead><tr><th scope="col">Class</th><th scope="col">What it shows</th></tr></thead>
+                <thead><tr><th scope="col">Class</th><th scope="col">What it shows</th><th scope="col">How to make it</th></tr></thead>
                 <tbody>
-                    <tr><td>thumbs_up</td><td>A thumbs-up gesture</td></tr>
-                    <tr><td>peace</td><td>A peace sign</td></tr>
-                    <tr><td>fist</td><td>A closed fist</td></tr>
-                    <tr><td>nothing</td><td>An empty background</td></tr>
+                    <tr><td>thumbs_up</td><td>A thumbs-up gesture</td><td>Thumb straight up, other fingers curled</td></tr>
+                    <tr><td>peace</td><td>A peace sign</td><td>Index and middle fingers in a V</td></tr>
+                    <tr><td>fist</td><td>A closed fist</td><td>Fist pointed toward the camera</td></tr>
+                    <tr><td>nothing</td><td>An empty background</td><td>No hand in the frame</td></tr>
                 </tbody>
             </table>
             <p>I changed lighting, background and distance on purpose.</p>
@@ -117,7 +99,7 @@
                 // One row (name, percent, bar) for each class in the model.
                 labelsEl.innerHTML = model.getClassLabels().map(function (name) {
                     return '<div class="tm-row"><div class="tm-name"><span>' + name + '</span><span>0%</span></div>' +
-                           '<div class="tm-bar"><span></span></div></div>';
+                           '<div class="tm-bar" aria-hidden="true"><span class="tm-fill"></span></div></div>';
                 }).join("");
                 rows = labelsEl.querySelectorAll(".tm-row");
 
@@ -141,7 +123,7 @@
             prediction.forEach(function (p, i) {
                 const pct = Math.round(p.probability * 100);
                 rows[i].querySelector(".tm-name span:last-child").textContent = pct + "%";
-                rows[i].querySelector(".tm-bar > span").style.width = pct + "%";
+                rows[i].querySelector(".tm-fill").style.width = pct + "%";
             });
             window.requestAnimationFrame(loop);
         }
